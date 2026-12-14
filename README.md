@@ -205,3 +205,7 @@ Concepts explored in this learning project include:
 - LangGraph workflows
 - MCP integration
 - Multi-agent architecture
+
+## Checking document boundaries
+
+Run `python -m unittest test_chunker` without a model or API key. The default window is 400 characters with an 80-character overlap. A tail shorter than half a window stays with its neighbour, so the final chunk can exceed 400 characters. Rebuild the index after changing these settings.
