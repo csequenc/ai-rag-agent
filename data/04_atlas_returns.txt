@@ -1,0 +1,9 @@
+Atlas Store | Returns desk (fictional)
+
+Returns apply to purchases made at the Atlas counter. Delivery exceptions are handled by the dispatch team. This desk handles exchanges separately from refund requests.
+
+The Atlas return window is 21 calendar days after delivery.
+
+A signed dispatch slip replaces a lost receipt at Atlas.
+
+Gift refunds are credited to the original gift card.

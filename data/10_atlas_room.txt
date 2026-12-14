@@ -1,0 +1,9 @@
+Atlas Library | Study room bookings (fictional)
+
+Group rooms are available to current library members. Every reservation must name a host. Book loans and laptop returns are managed outside the room booking system.
+
+Atlas study room bookings last up to 90 minutes.
+
+An Atlas group room holds six people.
+
+Atlas releases unclaimed rooms 10 minutes after the start time.

@@ -362,5 +362,557 @@
     "expected_answer": "I don't know based on the provided documents.",
     "expected_source_documents": [],
     "evidence": []
+  },
+  {
+    "id": "rag-25",
+    "category": "operations",
+    "question": "How long after delivery can an Atlas customer start a return?",
+    "expected_answer": "The Atlas return window is 21 calendar days after delivery.",
+    "expected_source_documents": [
+      "04_atlas_returns.txt"
+    ],
+    "evidence": [
+      {
+        "source": "04_atlas_returns.txt",
+        "quote": "21 calendar days"
+      }
+    ]
+  },
+  {
+    "id": "rag-26",
+    "category": "operations",
+    "question": "What does the Atlas returns desk accept instead of a lost receipt?",
+    "expected_answer": "A signed dispatch slip replaces a lost receipt at Atlas.",
+    "expected_source_documents": [
+      "04_atlas_returns.txt"
+    ],
+    "evidence": [
+      {
+        "source": "04_atlas_returns.txt",
+        "quote": "signed dispatch slip"
+      }
+    ]
+  },
+  {
+    "id": "rag-27",
+    "category": "operations",
+    "question": "Where do Atlas refunds for gift purchases go?",
+    "expected_answer": "Gift refunds are credited to the original gift card.",
+    "expected_source_documents": [
+      "04_atlas_returns.txt"
+    ],
+    "evidence": [
+      {
+        "source": "04_atlas_returns.txt",
+        "quote": "original gift card"
+      }
+    ]
+  },
+  {
+    "id": "rag-28",
+    "category": "operations",
+    "question": "What is the deadline to request a Boreal return?",
+    "expected_answer": "Boreal accepts return requests within 14 calendar days of delivery.",
+    "expected_source_documents": [
+      "05_boreal_returns.txt"
+    ],
+    "evidence": [
+      {
+        "source": "05_boreal_returns.txt",
+        "quote": "14 calendar days"
+      }
+    ]
+  },
+  {
+    "id": "rag-29",
+    "category": "operations",
+    "question": "How can Boreal customers prove purchase without a receipt?",
+    "expected_answer": "Boreal accepts the order confirmation email as substitute proof.",
+    "expected_source_documents": [
+      "05_boreal_returns.txt"
+    ],
+    "evidence": [
+      {
+        "source": "05_boreal_returns.txt",
+        "quote": "order confirmation email"
+      }
+    ]
+  },
+  {
+    "id": "rag-30",
+    "category": "operations",
+    "question": "How does Boreal issue refunds on gifts?",
+    "expected_answer": "Gift refunds at Boreal are issued as store credit.",
+    "expected_source_documents": [
+      "05_boreal_returns.txt"
+    ],
+    "evidence": [
+      {
+        "source": "05_boreal_returns.txt",
+        "quote": "store credit"
+      }
+    ]
+  },
+  {
+    "id": "rag-31",
+    "category": "operations",
+    "question": "When does Atlas close same-day dispatch on weekdays?",
+    "expected_answer": "The weekday cutoff for Atlas same-day dispatch is 15:30 local time.",
+    "expected_source_documents": [
+      "06_atlas_dispatch.txt"
+    ],
+    "evidence": [
+      {
+        "source": "06_atlas_dispatch.txt",
+        "quote": "15:30 local time"
+      }
+    ]
+  },
+  {
+    "id": "rag-32",
+    "category": "operations",
+    "question": "Which carrier takes oversized parcels from Atlas?",
+    "expected_answer": "Atlas assigns oversized parcels to Juniper Freight.",
+    "expected_source_documents": [
+      "06_atlas_dispatch.txt"
+    ],
+    "evidence": [
+      {
+        "source": "06_atlas_dispatch.txt",
+        "quote": "Juniper Freight"
+      }
+    ]
+  },
+  {
+    "id": "rag-33",
+    "category": "operations",
+    "question": "What is the Atlas deadline to report parcel damage?",
+    "expected_answer": "Report damaged Atlas packages within 48 hours of delivery.",
+    "expected_source_documents": [
+      "06_atlas_dispatch.txt"
+    ],
+    "evidence": [
+      {
+        "source": "06_atlas_dispatch.txt",
+        "quote": "48 hours"
+      }
+    ]
+  },
+  {
+    "id": "rag-34",
+    "category": "operations",
+    "question": "What time must a weekday order reach Boreal for same-day dispatch?",
+    "expected_answer": "The Boreal same-day cutoff is 13:00 local time on weekdays.",
+    "expected_source_documents": [
+      "07_boreal_dispatch.txt"
+    ],
+    "evidence": [
+      {
+        "source": "07_boreal_dispatch.txt",
+        "quote": "13:00 local time"
+      }
+    ]
+  },
+  {
+    "id": "rag-35",
+    "category": "operations",
+    "question": "Who transports oversized parcels for Boreal?",
+    "expected_answer": "Boreal sends oversized shipments through Cedar Logistics.",
+    "expected_source_documents": [
+      "07_boreal_dispatch.txt"
+    ],
+    "evidence": [
+      {
+        "source": "07_boreal_dispatch.txt",
+        "quote": "Cedar Logistics"
+      }
+    ]
+  },
+  {
+    "id": "rag-36",
+    "category": "operations",
+    "question": "How soon must a damaged delivery be reported to Boreal?",
+    "expected_answer": "Boreal requires damage reports within 72 hours of delivery.",
+    "expected_source_documents": [
+      "07_boreal_dispatch.txt"
+    ],
+    "evidence": [
+      {
+        "source": "07_boreal_dispatch.txt",
+        "quote": "72 hours"
+      }
+    ]
+  },
+  {
+    "id": "rag-37",
+    "category": "operations",
+    "question": "How long can an Atlas Library member keep a standard book?",
+    "expected_answer": "Atlas Library lends standard books for 28 days.",
+    "expected_source_documents": [
+      "08_atlas_library.txt"
+    ],
+    "evidence": [
+      {
+        "source": "08_atlas_library.txt",
+        "quote": "28 days"
+      }
+    ]
+  },
+  {
+    "id": "rag-38",
+    "category": "operations",
+    "question": "How many renewals does Atlas Library allow per book?",
+    "expected_answer": "Atlas Library permits two renewals per book.",
+    "expected_source_documents": [
+      "08_atlas_library.txt"
+    ],
+    "evidence": [
+      {
+        "source": "08_atlas_library.txt",
+        "quote": "two renewals"
+      }
+    ]
+  },
+  {
+    "id": "rag-39",
+    "category": "operations",
+    "question": "Where must borrowed Atlas Library laptops be returned?",
+    "expected_answer": "Return Atlas laptops to the ground-floor media desk.",
+    "expected_source_documents": [
+      "08_atlas_library.txt"
+    ],
+    "evidence": [
+      {
+        "source": "08_atlas_library.txt",
+        "quote": "ground-floor media desk"
+      }
+    ]
+  },
+  {
+    "id": "rag-40",
+    "category": "operations",
+    "question": "What is the usual book loan period at Boreal Library?",
+    "expected_answer": "The standard Boreal Library book loan lasts 18 days.",
+    "expected_source_documents": [
+      "09_boreal_library.txt"
+    ],
+    "evidence": [
+      {
+        "source": "09_boreal_library.txt",
+        "quote": "18 days"
+      }
+    ]
+  },
+  {
+    "id": "rag-41",
+    "category": "operations",
+    "question": "How many times can a Boreal Library book be renewed?",
+    "expected_answer": "Boreal Library allows one renewal per book.",
+    "expected_source_documents": [
+      "09_boreal_library.txt"
+    ],
+    "evidence": [
+      {
+        "source": "09_boreal_library.txt",
+        "quote": "one renewal"
+      }
+    ]
+  },
+  {
+    "id": "rag-42",
+    "category": "operations",
+    "question": "Which counter receives returned Boreal Library laptops?",
+    "expected_answer": "Borrowers return Boreal laptops at the upstairs technology counter.",
+    "expected_source_documents": [
+      "09_boreal_library.txt"
+    ],
+    "evidence": [
+      {
+        "source": "09_boreal_library.txt",
+        "quote": "upstairs technology counter"
+      }
+    ]
+  },
+  {
+    "id": "rag-43",
+    "category": "operations",
+    "question": "How long may a group reserve an Atlas study room?",
+    "expected_answer": "Atlas study room bookings last up to 90 minutes.",
+    "expected_source_documents": [
+      "10_atlas_room.txt"
+    ],
+    "evidence": [
+      {
+        "source": "10_atlas_room.txt",
+        "quote": "90 minutes"
+      }
+    ]
+  },
+  {
+    "id": "rag-44",
+    "category": "operations",
+    "question": "How many people fit in an Atlas group study room?",
+    "expected_answer": "An Atlas group room holds six people.",
+    "expected_source_documents": [
+      "10_atlas_room.txt"
+    ],
+    "evidence": [
+      {
+        "source": "10_atlas_room.txt",
+        "quote": "six people"
+      }
+    ]
+  },
+  {
+    "id": "rag-45",
+    "category": "operations",
+    "question": "When does Atlas release an unclaimed study room?",
+    "expected_answer": "Atlas releases unclaimed rooms 10 minutes after the start time.",
+    "expected_source_documents": [
+      "10_atlas_room.txt"
+    ],
+    "evidence": [
+      {
+        "source": "10_atlas_room.txt",
+        "quote": "10 minutes"
+      }
+    ]
+  },
+  {
+    "id": "rag-46",
+    "category": "operations",
+    "question": "How much time can a group book in a Boreal study room?",
+    "expected_answer": "Boreal permits study room sessions of up to 120 minutes.",
+    "expected_source_documents": [
+      "11_boreal_room.txt"
+    ],
+    "evidence": [
+      {
+        "source": "11_boreal_room.txt",
+        "quote": "120 minutes"
+      }
+    ]
+  },
+  {
+    "id": "rag-47",
+    "category": "operations",
+    "question": "What is the capacity of a Boreal group study room?",
+    "expected_answer": "A Boreal group study room seats eight people.",
+    "expected_source_documents": [
+      "11_boreal_room.txt"
+    ],
+    "evidence": [
+      {
+        "source": "11_boreal_room.txt",
+        "quote": "eight people"
+      }
+    ]
+  },
+  {
+    "id": "rag-48",
+    "category": "operations",
+    "question": "How long does Boreal hold an unclaimed study room?",
+    "expected_answer": "Boreal releases unclaimed study rooms after 15 minutes.",
+    "expected_source_documents": [
+      "11_boreal_room.txt"
+    ],
+    "evidence": [
+      {
+        "source": "11_boreal_room.txt",
+        "quote": "15 minutes"
+      }
+    ]
+  },
+  {
+    "id": "rag-49",
+    "category": "cross_document",
+    "question": "What are the return windows at Atlas and Boreal respectively?",
+    "expected_answer": "Atlas — 21 calendar days. Boreal — 14 calendar days.",
+    "expected_source_documents": [
+      "04_atlas_returns.txt",
+      "05_boreal_returns.txt"
+    ],
+    "evidence": [
+      {
+        "source": "04_atlas_returns.txt",
+        "quote": "21 calendar days"
+      },
+      {
+        "source": "05_boreal_returns.txt",
+        "quote": "14 calendar days"
+      }
+    ]
+  },
+  {
+    "id": "rag-50",
+    "category": "cross_document",
+    "question": "Which substitutes for receipts do Atlas and Boreal accept respectively?",
+    "expected_answer": "Atlas — signed dispatch slip. Boreal — order confirmation email.",
+    "expected_source_documents": [
+      "04_atlas_returns.txt",
+      "05_boreal_returns.txt"
+    ],
+    "evidence": [
+      {
+        "source": "04_atlas_returns.txt",
+        "quote": "signed dispatch slip"
+      },
+      {
+        "source": "05_boreal_returns.txt",
+        "quote": "order confirmation email"
+      }
+    ]
+  },
+  {
+    "id": "rag-51",
+    "category": "cross_document",
+    "question": "Give the weekday dispatch cutoffs for Atlas and Boreal in that order.",
+    "expected_answer": "Atlas — 15:30 local time. Boreal — 13:00 local time.",
+    "expected_source_documents": [
+      "06_atlas_dispatch.txt",
+      "07_boreal_dispatch.txt"
+    ],
+    "evidence": [
+      {
+        "source": "06_atlas_dispatch.txt",
+        "quote": "15:30 local time"
+      },
+      {
+        "source": "07_boreal_dispatch.txt",
+        "quote": "13:00 local time"
+      }
+    ]
+  },
+  {
+    "id": "rag-52",
+    "category": "cross_document",
+    "question": "Which oversized parcel carriers serve Atlas and Boreal respectively?",
+    "expected_answer": "Atlas — Juniper Freight. Boreal — Cedar Logistics.",
+    "expected_source_documents": [
+      "06_atlas_dispatch.txt",
+      "07_boreal_dispatch.txt"
+    ],
+    "evidence": [
+      {
+        "source": "06_atlas_dispatch.txt",
+        "quote": "Juniper Freight"
+      },
+      {
+        "source": "07_boreal_dispatch.txt",
+        "quote": "Cedar Logistics"
+      }
+    ]
+  },
+  {
+    "id": "rag-53",
+    "category": "cross_document",
+    "question": "Compare standard book loan periods at Atlas and Boreal libraries in that order.",
+    "expected_answer": "Atlas — 28 days. Boreal — 18 days.",
+    "expected_source_documents": [
+      "08_atlas_library.txt",
+      "09_boreal_library.txt"
+    ],
+    "evidence": [
+      {
+        "source": "08_atlas_library.txt",
+        "quote": "28 days"
+      },
+      {
+        "source": "09_boreal_library.txt",
+        "quote": "18 days"
+      }
+    ]
+  },
+  {
+    "id": "rag-54",
+    "category": "cross_document",
+    "question": "Where do Atlas and Boreal library patrons respectively return laptops?",
+    "expected_answer": "Atlas — ground-floor media desk. Boreal — upstairs technology counter.",
+    "expected_source_documents": [
+      "08_atlas_library.txt",
+      "09_boreal_library.txt"
+    ],
+    "evidence": [
+      {
+        "source": "08_atlas_library.txt",
+        "quote": "ground-floor media desk"
+      },
+      {
+        "source": "09_boreal_library.txt",
+        "quote": "upstairs technology counter"
+      }
+    ]
+  },
+  {
+    "id": "rag-55",
+    "category": "cross_document",
+    "question": "What are the maximum study session durations at Atlas and Boreal respectively?",
+    "expected_answer": "Atlas — 90 minutes. Boreal — 120 minutes.",
+    "expected_source_documents": [
+      "10_atlas_room.txt",
+      "11_boreal_room.txt"
+    ],
+    "evidence": [
+      {
+        "source": "10_atlas_room.txt",
+        "quote": "90 minutes"
+      },
+      {
+        "source": "11_boreal_room.txt",
+        "quote": "120 minutes"
+      }
+    ]
+  },
+  {
+    "id": "rag-56",
+    "category": "cross_document",
+    "question": "How many people can a study room hold at Atlas and at Boreal respectively?",
+    "expected_answer": "Atlas — six people. Boreal — eight people.",
+    "expected_source_documents": [
+      "10_atlas_room.txt",
+      "11_boreal_room.txt"
+    ],
+    "evidence": [
+      {
+        "source": "10_atlas_room.txt",
+        "quote": "six people"
+      },
+      {
+        "source": "11_boreal_room.txt",
+        "quote": "eight people"
+      }
+    ]
+  },
+  {
+    "id": "rag-57",
+    "category": "unanswerable",
+    "question": "What fee does Boreal charge for late book returns?",
+    "expected_answer": "I don't know based on the provided documents.",
+    "expected_source_documents": [],
+    "evidence": []
+  },
+  {
+    "id": "rag-58",
+    "category": "unanswerable",
+    "question": "What is the phone number of the Atlas dispatch manager?",
+    "expected_answer": "I don't know based on the provided documents.",
+    "expected_source_documents": [],
+    "evidence": []
+  },
+  {
+    "id": "rag-59",
+    "category": "unanswerable",
+    "question": "What time does Atlas Library close on Sunday?",
+    "expected_answer": "I don't know based on the provided documents.",
+    "expected_source_documents": [],
+    "evidence": []
+  },
+  {
+    "id": "rag-60",
+    "category": "unanswerable",
+    "question": "What is the street address of the Boreal gift refund counter?",
+    "expected_answer": "I don't know based on the provided documents.",
+    "expected_source_documents": [],
+    "evidence": []
   }
 ]

@@ -5,7 +5,7 @@ from .evaluate import evaluate_retrieval, load_gold_dataset, summary, validate_j
 
 class MetricsTests(unittest.TestCase):
     def test_dataset(self):
-        self.assertEqual(len(load_gold_dataset()), 24)
+        self.assertEqual(len(load_gold_dataset()), 60)
 
     def test_right_document_wrong_passage(self):
         record = load_gold_dataset()[0]
@@ -16,7 +16,7 @@ class MetricsTests(unittest.TestCase):
         self.assertEqual(row["evidence_recall"], 0)
 
     def test_partial_retrieval_and_rank(self):
-        record = load_gold_dataset()[16]
+        record = next(r for r in load_gold_dataset() if r["category"] == "cross_document")
         item = record["evidence"][0]
         hit = {"text": item["quote"], "source": item["source"]}
         row = {"retrieved_chunks": [dict(hit, text="other"), hit, hit]}

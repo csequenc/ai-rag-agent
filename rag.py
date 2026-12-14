@@ -7,8 +7,9 @@ from reranker import Reranker
 from generator import Generator
 from utils import load_documents
 
-CHUNK_SIZE = 100
-OVERLAP = 20
+CHUNK_SIZE = 400
+OVERLAP = 80
+CANDIDATES = 20
 TOP_K = 5
 
 chunker = None
@@ -40,15 +41,13 @@ def initialize_rag():
 
 def run_rag(question):
 
-    results = retriever.search(question, TOP_K)
+    results = retriever.search(question, CANDIDATES)
 
-    results = reranker.rerank(question, results)
+    results = reranker.rerank(question, results)[:TOP_K]
 
     answer = generator.generate(question, results)
 
-    retrieved_documents = list(
-        {chunk["source"] for chunk in results}
-    )
+    retrieved_documents = list(dict.fromkeys(chunk["source"] for chunk in results))
 
     return {
         "question": question,

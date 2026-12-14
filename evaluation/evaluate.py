@@ -115,22 +115,46 @@ def summary(rows):
     }
 
 
+def oracle_context(record):
+    """Select real passages containing gold spans, without using the reference answer."""
+    chunks = []
+    for item in record["evidence"]:
+        text = normalize((DATA / item["source"]).read_text(encoding="utf-8"))
+        quote = normalize(item["quote"])
+        offset = text.index(quote)
+        snippet = text[max(0, offset - 160):offset + len(quote) + 160]
+        chunk = {"source": item["source"], "text": snippet}
+        if chunk not in chunks:
+            chunks.append(chunk)
+    return chunks
+
+
 def evaluate(mode="offline"):
     records = load_gold_dataset()
     if mode == "offline":
         run = baseline()
     else:
-        from rag import initialize_rag, run_rag
         from .judge import judge_generation
-        initialize_rag()
-        run = run_rag
+        if mode == "live":
+            from rag import initialize_rag, run_rag
+            initialize_rag()
+            run = run_rag
+        else:
+            import os
+            from generator import Generator
+            generator = Generator(api_key=os.environ["GROQ_API_KEY"])
 
     rows = []
     for record in records:
-        row = run(record["question"])
+        if mode == "oracle":
+            chunks = oracle_context(record)
+            row = {"question": record["question"], "retrieved_chunks": chunks,
+                   "answer": generator.generate(record["question"], chunks)}
+        else:
+            row = run(record["question"])
         row.update(id=record["id"], category=record["category"])
         evaluate_retrieval(row, record)
-        if mode == "live":
+        if mode != "offline":
             if not record["evidence"]:
                 row["abstained"] = normalize(row["answer"]) == normalize(record["expected_answer"])
             else:
@@ -153,5 +177,5 @@ def evaluate(mode="offline"):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=["offline", "live"], default="offline")
+    parser.add_argument("--mode", choices=["offline", "live", "oracle"], default="offline")
     evaluate(parser.parse_args().mode)

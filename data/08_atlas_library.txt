@@ -1,0 +1,9 @@
+Atlas Library | Lending policy (fictional)
+
+The Atlas Library is separate from the Atlas Store. Borrowing rules cover regular books and equipment. A member may renew a book only when no other reader has reserved it.
+
+Atlas Library lends standard books for 28 days.
+
+Atlas Library permits two renewals per book.
+
+Return Atlas laptops to the ground-floor media desk.

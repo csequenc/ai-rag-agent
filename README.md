@@ -142,30 +142,44 @@ The response includes an `answer` and a `sources` field, which is currently an e
 
 # Evaluation
 
-The [24-case regression set](evaluation/gold_dataset.json) covers 8 AI questions, 8 climate questions, 4 requiring both documents and 4 with no supported answer. Each answerable case links to exact evidence spans. The loader verifies these against the indexed text files. The historical two-question report in `evaluation/results.json` predates this set.
+The [60-case regression set](evaluation/gold_dataset.json) includes 8 AI, 8 climate, 24 operations, 12 cross-document and 8 unsupported questions. The two original notes are joined by eight fictional Atlas and Boreal store and library policies. Similar names, deadlines and procedures create competing answers. The loader checks annotated spans against the ten indexed `.txt` files. The historical two-case `results.json` predates this set.
+
+## Run offline
 
 ```sh
-python -m unittest evaluation.test_metrics test_chunker
+python -m unittest evaluation.test_metrics evaluation.test_stages test_chunker
 python -m evaluation.evaluate
 python -m evaluation.windows
+python -m pip install -r evaluation/requirements.txt
+python -m evaluation.stages
 ```
 
-These commands need only Python. The offline baseline ranks chunks by the sum of inverse document frequency weights for shared words. With five retrieved chunks and 20% overlap, the 20 answerable cases gave these macro averages.
+The first three commands require only Python. The window sweep ranks passages by IDF-weighted word overlap with 20% character overlap between chunks. The stage comparison fits 64-dimensional latent semantic analysis (LSA) on the corpus, then reranks the top 20 candidates by character TF-IDF cosine similarity. Each method returns five passages.
 
-| Characters | Source recall | Evidence recall | All evidence found | MRR@5 |
-| ---: | ---: | ---: | ---: | ---: |
-| 100 | 97.5% | 51.7% | 45% | 0.384 |
-| 200 | 100% | 78.3% | 70% | 0.742 |
-| 400 | 97.5% | 92.5% | 90% | 0.875 |
-| 800 | 100% | 95.0% | 90% | 0.883 |
+| Offline method | Characters | Source recall | Evidence recall | All spans found | MRR@5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Word overlap | 100 | 95.2% | 67.9% | 33/52 | 0.537 |
+| Word overlap | 200 | 97.1% | 84.9% | 42/52 | 0.766 |
+| Word overlap | 400 | 95.2% | 93.3% | 48/52 | 0.859 |
+| Word overlap | 800 | 97.1% | 95.2% | 48/52 | 0.868 |
+| LSA | 400 | 98.1% | 98.1% | 50/52 | 0.875 |
+| LSA + character reranking | 400 | 100% | 100% | 52/52 | 0.934 |
 
-Source recall measures expected filenames. Evidence recall requires a normalized quote inside a single chunk from the correct source. MRR uses the first matching chunk. Quotes split at boundaries can be missed. Larger windows also send more text, so this comparison does not hold context cost fixed. Treat these as development results on two files.
+These are macro averages over 52 answerable development questions. Source recall checks filenames. Evidence recall checks annotated quotes inside individual passages from the right source. MRR uses the first evidence hit. Reranking recovered missing spans for rag-19 and rag-20. The synthetic policies are short and often fit inside a single chunk. These results measure retrieval on this fixture only. A quoted fragment can be insufficient to answer a question, and split quotes can be missed. Wider windows also increase the context budget.
 
-## Live evaluation
+## Evaluate the neural pipeline
 
-Run `python -m evaluation.evaluate --mode live` with dependencies installed and `GROQ_API_KEY` set. This uses the standalone dense retriever, reranker and generator. It sends data to Groq and can incur usage costs. The four unsupported questions use exact abstention after case and whitespace normalization. The other 20 receive model judgments. Invalid judgments are reported separately and cause a nonzero exit after the report is saved. A model judge can share generator biases.
+Install the root requirements first. Run these commands separately from the repository root.
 
-Inspect `evaluation/offline_results.json` or `evaluation/live_results.json` for category breakdowns and individual ranks. Null means unmeasured.
+| Command | What it isolates |
+| --- | --- |
+| `python -m evaluation.stages --engine neural` | MiniLM and FAISS top five versus BGE reranking of 20 candidates. Requires model weights only |
+| `python -m evaluation.evaluate --mode oracle` | Generation with source excerpts selected by annotated spans, or empty context for unsupported questions |
+| `python -m evaluation.evaluate --mode live` | End-to-end standalone RAG using 400-character windows and 80-character overlap |
+
+Oracle and live runs require `GROQ_API_KEY` and send text to Groq. Each full run can use 60 generation and 52 judge calls. Compare case IDs across reports to investigate failures. Oracle contexts use normalized excerpts around the first occurrence of each quote. The reference answer goes to the judge only. The eight unsupported cases use exact abstention after case and whitespace normalization. The judge can share generator biases. Missing judgments are counted separately and trigger a nonzero exit after saving.
+
+Reports are written to `evaluation/<mode>_results.json` or `evaluation/<engine>_results.json` with per-case and category details. Null means unmeasured. Subsequent runs replace the report for that mode.
 
 ## Prompt-injection handling
 

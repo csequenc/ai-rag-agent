@@ -1,0 +1,9 @@
+Boreal Library | Lending policy (fictional)
+
+Boreal Library operates independently of the retail store. The standard borrowing period excludes equipment. A reservation by another reader blocks renewal.
+
+The standard Boreal Library book loan lasts 18 days.
+
+Boreal Library allows one renewal per book.
+
+Borrowers return Boreal laptops at the upstairs technology counter.

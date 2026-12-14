@@ -1,0 +1,9 @@
+Atlas Store | Dispatch manual (fictional)
+
+Dispatch staff handle parcel preparation, late delivery reports and damaged packages. The returns desk sets refund rules. The weekday schedule excludes public holidays.
+
+The weekday cutoff for Atlas same-day dispatch is 15:30 local time.
+
+Atlas assigns oversized parcels to Juniper Freight.
+
+Report damaged Atlas packages within 48 hours of delivery.

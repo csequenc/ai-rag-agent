@@ -1,0 +1,9 @@
+Boreal Library | Study room bookings (fictional)
+
+Study rooms require a member reservation. Hosts check in at reception before entering the room. A late arrival may lose the reservation even if the group has already borrowed equipment.
+
+Boreal permits study room sessions of up to 120 minutes.
+
+A Boreal group study room seats eight people.
+
+Boreal releases unclaimed study rooms after 15 minutes.
