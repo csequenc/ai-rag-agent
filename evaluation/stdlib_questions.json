@@ -1,0 +1,122 @@
+[
+  {
+    "question": "Which iterator yields overlapping adjacent pairs from a single stream?",
+    "answer": "itertools.pairwise"
+  },
+  {
+    "question": "How can I align uneven iterables and fill absent positions until the longest input ends?",
+    "answer": "itertools.zip_longest"
+  },
+  {
+    "question": "Which function creates independent iterators from one iterable?",
+    "answer": "itertools.tee"
+  },
+  {
+    "question": "How do I select data elements according to a separate sequence of true or false selectors?",
+    "answer": "itertools.compress"
+  },
+  {
+    "question": "Which iterator produces the Cartesian product of multiple input pools?",
+    "answer": "itertools.product"
+  },
+  {
+    "question": "Which decorator memoizes calls with a limit on the number of recently used entries?",
+    "answer": "functools.lru_cache"
+  },
+  {
+    "question": "How can I combine items cumulatively from left to right to get one value?",
+    "answer": "functools.reduce"
+  },
+  {
+    "question": "Which utility converts an old comparison function into a key usable for sorting?",
+    "answer": "functools.cmp_to_key"
+  },
+  {
+    "question": "Which class decorator fills in missing ordering operations?",
+    "answer": "functools.total_ordering"
+  },
+  {
+    "question": "Which decorator gives a function different implementations by type of the first argument?",
+    "answer": "functools.singledispatch"
+  },
+  {
+    "question": "What mapping counts how often each hashable element occurs?",
+    "answer": "collections.Counter"
+  },
+  {
+    "question": "Which container supports quick appends and pops at either end?",
+    "answer": "collections.deque"
+  },
+  {
+    "question": "How do I present several dictionaries as one lookup view without merging copies?",
+    "answer": "collections.ChainMap"
+  },
+  {
+    "question": "Which dictionary subclass calls a factory to provide missing values?",
+    "answer": "collections.defaultdict"
+  },
+  {
+    "question": "How do I create a tuple subclass whose fields are accessible by name?",
+    "answer": "collections.namedtuple"
+  },
+  {
+    "question": "How can I find the exact integer part of a nonnegative number's square root?",
+    "answer": "math.isqrt"
+  },
+  {
+    "question": "Which function returns the greatest common divisor of several integers?",
+    "answer": "math.gcd"
+  },
+  {
+    "question": "Which function computes Euclidean distance between two points given as coordinate sequences?",
+    "answer": "math.dist"
+  },
+  {
+    "question": "How do I check whether two numbers agree within relative and absolute tolerances?",
+    "answer": "math.isclose"
+  },
+  {
+    "question": "Which function accurately sums floating point values by tracking partial sums?",
+    "answer": "math.fsum"
+  },
+  {
+    "question": "How do I choose the lower middle observation for an even number of sorted values?",
+    "answer": "statistics.median_low"
+  },
+  {
+    "question": "What returns a list of all values tied for the highest frequency?",
+    "answer": "statistics.multimode"
+  },
+  {
+    "question": "Which function gives the standard deviation of an entire population?",
+    "answer": "statistics.pstdev"
+  },
+  {
+    "question": "Which average corresponds to the nth root of a product of n positive observations?",
+    "answer": "statistics.geometric_mean"
+  },
+  {
+    "question": "Which function provides cut points splitting a distribution into equal probability intervals?",
+    "answer": "statistics.quantiles"
+  },
+  {
+    "question": "How do I get total, used and free space for the filesystem of a given path?",
+    "answer": "shutil.disk_usage"
+  },
+  {
+    "question": "Which routine recursively copies an entire directory tree?",
+    "answer": "shutil.copytree"
+  },
+  {
+    "question": "What locates the executable that would run for a given command on the search path?",
+    "answer": "shutil.which"
+  },
+  {
+    "question": "How can I extract an archive into a target directory when its extension identifies the format?",
+    "answer": "shutil.unpack_archive"
+  },
+  {
+    "question": "How do I obtain the terminal dimensions with fallback columns and lines?",
+    "answer": "shutil.get_terminal_size"
+  }
+]

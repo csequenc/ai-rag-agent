@@ -8,7 +8,7 @@ from utils import load_documents
 from .evaluate import DATA, HERE, evaluate_retrieval, load_gold_dataset, summary
 
 
-def local_search(chunks):
+def local_search(chunks, rerank=None):
     """Dense latent semantic analysis followed by character TF-IDF scoring."""
     from sklearn.decomposition import TruncatedSVD
     from sklearn.feature_extraction.text import TfidfVectorizer
@@ -19,16 +19,19 @@ def local_search(chunks):
     space = TruncatedSVD(n_components=64, random_state=42)
     vectors = normalize(space.fit_transform(words.fit_transform(texts)))
     chars = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True)
-    features = chars.fit_transform(texts)
+    features = chars.fit_transform(texts) if rerank is not False else None
 
     def search(question):
         query = normalize(space.transform(words.transform([question])))[0]
         scores = vectors @ query
         candidates = (-scores).argsort(kind="stable")[:20]
+        before = [chunks[i] for i in candidates[:5]]
+        if rerank is False:
+            return before
         second = (features[candidates] @ chars.transform([question]).T).toarray().ravel()
         order = (-second).argsort(kind="stable")
-        return ([chunks[i] for i in candidates[:5]],
-                [chunks[candidates[i]] for i in order[:5]])
+        after = [chunks[candidates[i]] for i in order[:5]]
+        return after if rerank else (before, after)
 
     return search
 

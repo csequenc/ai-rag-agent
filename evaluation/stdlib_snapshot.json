@@ -1,0 +1,581 @@
+{
+  "python": "3.12.16",
+  "sklearn": "1.8.0",
+  "documents": 141,
+  "questions": 30,
+  "repeats": 5,
+  "sha256": "517d2d7d4705af3393e38276e01b7abb969ebe37aaf4c763dd503e87db371b8c",
+  "word_tfidf": {
+    "exact": 22,
+    "hits_at_5": 28,
+    "mrr_at_5": 0.8055555555555556,
+    "build_ms": 115.450784,
+    "p50_ms": 0.4634855,
+    "p95_ms": 1.521954,
+    "api_calls": 0,
+    "predictions": {
+      "statistics.median_low": {
+        "prediction": "statistics.median",
+        "rank": 3,
+        "correct": false,
+        "rr": 0.3333333333333333
+      },
+      "itertools.compress": {
+        "prediction": "itertools.compress",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "itertools.pairwise": {
+        "prediction": "itertools.pairwise",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "statistics.geometric_mean": {
+        "prediction": "itertools.product",
+        "rank": null,
+        "correct": false,
+        "rr": 0
+      },
+      "functools.total_ordering": {
+        "prediction": "functools.total_ordering",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "functools.cmp_to_key": {
+        "prediction": "functools.cmp_to_key",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "statistics.quantiles": {
+        "prediction": "statistics.quantiles",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "itertools.product": {
+        "prediction": "itertools.product",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "shutil.unpack_archive": {
+        "prediction": "shutil.unpack_archive",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "math.dist": {
+        "prediction": "math.dist",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "itertools.tee": {
+        "prediction": "itertools.tee",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "math.isclose": {
+        "prediction": "math.fabs",
+        "rank": 2,
+        "correct": false,
+        "rr": 0.5
+      },
+      "collections.defaultdict": {
+        "prediction": "collections.OrderedDict",
+        "rank": 4,
+        "correct": false,
+        "rr": 0.25
+      },
+      "itertools.zip_longest": {
+        "prediction": "itertools.chain",
+        "rank": 2,
+        "correct": false,
+        "rr": 0.5
+      },
+      "shutil.which": {
+        "prediction": "shutil.which",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "math.gcd": {
+        "prediction": "math.gcd",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "statistics.multimode": {
+        "prediction": "statistics.multimode",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "shutil.get_terminal_size": {
+        "prediction": "shutil.get_terminal_size",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "shutil.disk_usage": {
+        "prediction": "shutil.disk_usage",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "functools.singledispatch": {
+        "prediction": "functools.singledispatch",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "math.isqrt": {
+        "prediction": "math.isqrt",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "collections.deque": {
+        "prediction": "collections.UserDict",
+        "rank": null,
+        "correct": false,
+        "rr": 0
+      },
+      "collections.ChainMap": {
+        "prediction": "shutil.copystat",
+        "rank": 3,
+        "correct": false,
+        "rr": 0.3333333333333333
+      },
+      "functools.lru_cache": {
+        "prediction": "functools.lru_cache",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "functools.reduce": {
+        "prediction": "functools.reduce",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "statistics.pstdev": {
+        "prediction": "statistics.pvariance",
+        "rank": 4,
+        "correct": false,
+        "rr": 0.25
+      },
+      "shutil.copytree": {
+        "prediction": "shutil.copytree",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "collections.Counter": {
+        "prediction": "collections.Counter",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "collections.namedtuple": {
+        "prediction": "collections.namedtuple",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "math.fsum": {
+        "prediction": "math.fsum",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      }
+    }
+  },
+  "lsa": {
+    "exact": 23,
+    "hits_at_5": 26,
+    "mrr_at_5": 0.8083333333333333,
+    "build_ms": 261.122042,
+    "p50_ms": 0.7096685,
+    "p95_ms": 1.567641,
+    "api_calls": 0,
+    "predictions": {
+      "statistics.median_low": {
+        "prediction": "statistics.median_high",
+        "rank": 2,
+        "correct": false,
+        "rr": 0.5
+      },
+      "itertools.compress": {
+        "prediction": "itertools.compress",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "itertools.pairwise": {
+        "prediction": "itertools.pairwise",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "statistics.geometric_mean": {
+        "prediction": "math.cbrt",
+        "rank": null,
+        "correct": false,
+        "rr": 0
+      },
+      "functools.total_ordering": {
+        "prediction": "functools.total_ordering",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "functools.cmp_to_key": {
+        "prediction": "functools.cmp_to_key",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "statistics.quantiles": {
+        "prediction": "statistics.quantiles",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "itertools.product": {
+        "prediction": "itertools.product",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "shutil.unpack_archive": {
+        "prediction": "shutil.unpack_archive",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "math.dist": {
+        "prediction": "math.dist",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "itertools.tee": {
+        "prediction": "itertools.tee",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "math.isclose": {
+        "prediction": "math.copysign",
+        "rank": 4,
+        "correct": false,
+        "rr": 0.25
+      },
+      "collections.defaultdict": {
+        "prediction": "collections.OrderedDict",
+        "rank": null,
+        "correct": false,
+        "rr": 0
+      },
+      "itertools.zip_longest": {
+        "prediction": "itertools.batched",
+        "rank": 2,
+        "correct": false,
+        "rr": 0.5
+      },
+      "shutil.which": {
+        "prediction": "shutil.which",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "math.gcd": {
+        "prediction": "math.gcd",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "statistics.multimode": {
+        "prediction": "statistics.multimode",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "shutil.get_terminal_size": {
+        "prediction": "shutil.get_terminal_size",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "shutil.disk_usage": {
+        "prediction": "shutil.disk_usage",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "functools.singledispatch": {
+        "prediction": "functools.singledispatch",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "math.isqrt": {
+        "prediction": "math.isqrt",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "collections.deque": {
+        "prediction": "functools.singledispatchmethod",
+        "rank": null,
+        "correct": false,
+        "rr": 0
+      },
+      "collections.ChainMap": {
+        "prediction": "collections.ChainMap",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "functools.lru_cache": {
+        "prediction": "functools.lru_cache",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "functools.reduce": {
+        "prediction": "functools.reduce",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "statistics.pstdev": {
+        "prediction": "statistics.variance",
+        "rank": null,
+        "correct": false,
+        "rr": 0
+      },
+      "shutil.copytree": {
+        "prediction": "shutil.copytree",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "collections.Counter": {
+        "prediction": "collections.Counter",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "collections.namedtuple": {
+        "prediction": "collections.namedtuple",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "math.fsum": {
+        "prediction": "math.fsum",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      }
+    }
+  },
+  "lsa_char": {
+    "exact": 22,
+    "hits_at_5": 28,
+    "mrr_at_5": 0.8177777777777778,
+    "build_ms": 103.350452,
+    "p50_ms": 1.6758639999999998,
+    "p95_ms": 3.119787,
+    "api_calls": 0,
+    "predictions": {
+      "statistics.median_low": {
+        "prediction": "statistics.median",
+        "rank": 2,
+        "correct": false,
+        "rr": 0.5
+      },
+      "itertools.compress": {
+        "prediction": "itertools.compress",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "itertools.pairwise": {
+        "prediction": "itertools.pairwise",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "statistics.geometric_mean": {
+        "prediction": "math.isinf",
+        "rank": null,
+        "correct": false,
+        "rr": 0
+      },
+      "functools.total_ordering": {
+        "prediction": "functools.total_ordering",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "functools.cmp_to_key": {
+        "prediction": "functools.cmp_to_key",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "statistics.quantiles": {
+        "prediction": "statistics.quantiles",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "itertools.product": {
+        "prediction": "itertools.product",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "shutil.unpack_archive": {
+        "prediction": "shutil.unpack_archive",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "math.dist": {
+        "prediction": "math.dist",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "itertools.tee": {
+        "prediction": "itertools.tee",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "math.isclose": {
+        "prediction": "math.fabs",
+        "rank": 2,
+        "correct": false,
+        "rr": 0.5
+      },
+      "collections.defaultdict": {
+        "prediction": "collections.defaultdict",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "itertools.zip_longest": {
+        "prediction": "itertools.zip_longest",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "shutil.which": {
+        "prediction": "shutil.ExecError",
+        "rank": 2,
+        "correct": false,
+        "rr": 0.5
+      },
+      "math.gcd": {
+        "prediction": "math.gcd",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "statistics.multimode": {
+        "prediction": "itertools.starmap",
+        "rank": 3,
+        "correct": false,
+        "rr": 0.3333333333333333
+      },
+      "shutil.get_terminal_size": {
+        "prediction": "shutil.get_terminal_size",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "shutil.disk_usage": {
+        "prediction": "shutil.disk_usage",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "functools.singledispatch": {
+        "prediction": "functools.singledispatch",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "math.isqrt": {
+        "prediction": "math.isqrt",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "collections.deque": {
+        "prediction": "collections.UserDict",
+        "rank": null,
+        "correct": false,
+        "rr": 0
+      },
+      "collections.ChainMap": {
+        "prediction": "collections.defaultdict",
+        "rank": 2,
+        "correct": false,
+        "rr": 0.5
+      },
+      "functools.lru_cache": {
+        "prediction": "functools.lru_cache",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "functools.reduce": {
+        "prediction": "functools.reduce",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "statistics.pstdev": {
+        "prediction": "statistics.pvariance",
+        "rank": 5,
+        "correct": false,
+        "rr": 0.2
+      },
+      "shutil.copytree": {
+        "prediction": "shutil.copytree",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "collections.Counter": {
+        "prediction": "collections.Counter",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "collections.namedtuple": {
+        "prediction": "collections.namedtuple",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      },
+      "math.fsum": {
+        "prediction": "math.fsum",
+        "rank": 1,
+        "correct": true,
+        "rr": 1
+      }
+    }
+  }
+}

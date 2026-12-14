@@ -167,6 +167,28 @@ The first three commands require only Python. The window sweep ranks passages by
 
 These are macro averages over 52 answerable development questions. Source recall checks filenames. Evidence recall checks annotated quotes inside individual passages from the right source. MRR uses the first evidence hit. Reranking recovered missing spans for rag-19 and rag-20. The synthetic policies are short and often fit inside a single chunk. These results measure retrieval on this fixture only. A quoted fragment can be insufficient to answer a question, and split quotes can be missed. Wider windows also increase the context budget.
 
+## Held-out Python documentation lookup
+
+[30 questions](evaluation/stdlib_questions.json) ask for fully qualified Python API names. They were written separately from the 60 development cases before running these comparisons. The index contains one public callable per document from collections, functools, itertools, math, shutil and statistics, using the installed interpreter's documentation. No reference answers enter the search index. The fixed question set is public now. Treat future tuning on these cases as development work.
+
+```sh
+python -m pip install -r evaluation/requirements.txt
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m evaluation.stdlib
+python -m unittest evaluation.test_stdlib evaluation.test_stages evaluation.test_metrics test_chunker
+```
+
+[Recorded run](evaluation/stdlib_snapshot.json) on CPython 3.12.16 and scikit-learn 1.8.0 with 141 documents. Local runs write `evaluation/stdlib_results.json`. The hash covers the documents and questions. Python versions may change the corpus.
+
+| Method | Exact first answer | Hit@5 | MRR@5 | Median lookup | P95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Word TF-IDF | 22/30 | 28/30 | 0.806 | 0.46 ms | 1.52 ms |
+| LSA | 23/30 | 26/30 | 0.808 | 0.71 ms | 1.57 ms |
+| LSA + character reranking | 22/30 | 28/30 | 0.818 | 1.68 ms | 3.12 ms |
+
+Each method returns the top symbol as its answer. Reranking helped two first answers and hurt three. For example, it promoted `itertools.zip_longest` from second to first but demoted `shutil.which` to second. A one-question margin is too small to claim superiority.
+
+Latency includes query transformation and ranking across five shuffled passes after a warm-up, excluding index construction. All methods made zero API calls ($0 provider fees). Local compute was not priced. This measures exact API selection, not generated prose, neural model latency or live provider cost.
+
 ## Evaluate the neural pipeline
 
 Install the root requirements first. Run these commands separately from the repository root.
