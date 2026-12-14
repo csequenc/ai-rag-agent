@@ -4,7 +4,7 @@ def load_documents(folder_path, chunker):
 
     all_chunks = []
 
-    for filename in os.listdir(folder_path):
+    for filename in sorted(os.listdir(folder_path)):
 
         if not filename.endswith(".txt"):
             continue

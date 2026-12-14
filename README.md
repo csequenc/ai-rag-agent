@@ -142,17 +142,30 @@ The response includes an `answer` and a `sources` field, which is currently an e
 
 # Evaluation
 
-`evaluation/` contains the gold question dataset (`gold_dataset.json`), the evaluation runner (`evaluate.py`), a Groq-based answer judge (`judge.py`), and the most recently saved results (`results.json`).
+The [24-case regression set](evaluation/gold_dataset.json) covers 8 AI questions, 8 climate questions, 4 requiring both documents and 4 with no supported answer. Each answerable case links to exact evidence spans. The loader verifies these against the indexed text files. The historical two-question report in `evaluation/results.json` predates this set.
 
-From the repository root, run:
-
-```bash
+```sh
+python -m unittest evaluation.test_metrics test_chunker
 python -m evaluation.evaluate
+python -m evaluation.windows
 ```
 
-The evaluator initializes the standalone RAG pipeline, compares retrieved source documents with the expected documents, asks the judge to assess generated answers, writes results to `evaluation/results.json`, and prints a summary.
+These commands need only Python. The offline baseline ranks chunks by the sum of inverse document frequency weights for shared words. With five retrieved chunks and 20% overlap, the 20 answerable cases gave these macro averages.
 
-The gold dataset currently contains **2 questions**. This is a smoke test, not a benchmark, and its results are not a reliable measure of overall quality.
+| Characters | Source recall | Evidence recall | All evidence found | MRR@5 |
+| ---: | ---: | ---: | ---: | ---: |
+| 100 | 97.5% | 51.7% | 45% | 0.384 |
+| 200 | 100% | 78.3% | 70% | 0.742 |
+| 400 | 97.5% | 92.5% | 90% | 0.875 |
+| 800 | 100% | 95.0% | 90% | 0.883 |
+
+Source recall measures expected filenames. Evidence recall requires a normalized quote inside a single chunk from the correct source. MRR uses the first matching chunk. Quotes split at boundaries can be missed. Larger windows also send more text, so this comparison does not hold context cost fixed. Treat these as development results on two files.
+
+## Live evaluation
+
+Run `python -m evaluation.evaluate --mode live` with dependencies installed and `GROQ_API_KEY` set. This uses the standalone dense retriever, reranker and generator. It sends data to Groq and can incur usage costs. The four unsupported questions use exact abstention after case and whitespace normalization. The other 20 receive model judgments. Invalid judgments are reported separately and cause a nonzero exit after the report is saved. A model judge can share generator biases.
+
+Inspect `evaluation/offline_results.json` or `evaluation/live_results.json` for category breakdowns and individual ranks. Null means unmeasured.
 
 ## Prompt-injection handling
 

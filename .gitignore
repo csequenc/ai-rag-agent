@@ -6,3 +6,5 @@ __pycache__/
 # Runtime request logs may contain user queries and answers.
 logs/*
 !logs/.gitkeep
+
+evaluation/*_results.json

@@ -1,18 +1,366 @@
 [
   {
-    "question": "Why is climate change getting worse in the 20th century?",
-    "expected_answer": "Climate change is worsening due to increased greenhouse gas emissions from industrialization, fossil fuel use, and deforestation.",
-    "expected_source_documents": [
-      "02_climate_change_notes.txt"
-    ],
-    "notes": "Tests single-document retrieval of climate change and descriptive generation."
-  },
-  {
-    "question": "What is Generative AI?",
-    "expected_answer": "Generative AI is a branch of artificial intelligence that creates new content such as text, images, code, audio, and video from learned patterns in data.",
+    "id": "rag-01",
+    "category": "ai",
+    "question": "Which learning approach uses examples with known answers?",
+    "expected_answer": "Supervised learning uses labeled data.",
     "expected_source_documents": [
       "01_intro_to_ai.txt"
     ],
-    "notes": "Tests retrieval of introductory AI concepts and descriptive generation."
+    "evidence": [
+      {
+        "source": "01_intro_to_ai.txt",
+        "quote": "trained using labeled data"
+      }
+    ]
+  },
+  {
+    "id": "rag-02",
+    "category": "ai",
+    "question": "How does unsupervised learning group customers?",
+    "expected_answer": "It finds patterns in unlabeled data for customer segmentation.",
+    "expected_source_documents": [
+      "01_intro_to_ai.txt"
+    ],
+    "evidence": [
+      {
+        "source": "01_intro_to_ai.txt",
+        "quote": "analyzes unlabeled data"
+      },
+      {
+        "source": "01_intro_to_ai.txt",
+        "quote": "Customer segmentation"
+      }
+    ]
+  },
+  {
+    "id": "rag-03",
+    "category": "ai",
+    "question": "What feedback guides reinforcement learning?",
+    "expected_answer": "Rewards or penalties for actions.",
+    "expected_source_documents": [
+      "01_intro_to_ai.txt"
+    ],
+    "evidence": [
+      {
+        "source": "01_intro_to_ai.txt",
+        "quote": "rewards or penalties"
+      }
+    ]
+  },
+  {
+    "id": "rag-04",
+    "category": "ai",
+    "question": "Which hardware does the AI introduction mention for deep learning?",
+    "expected_answer": "Graphics processing units (GPUs).",
+    "expected_source_documents": [
+      "01_intro_to_ai.txt"
+    ],
+    "evidence": [
+      {
+        "source": "01_intro_to_ai.txt",
+        "quote": "graphics processing units"
+      }
+    ]
+  },
+  {
+    "id": "rag-05",
+    "category": "ai",
+    "question": "Which three disciplines does NLP combine?",
+    "expected_answer": "AI, linguistics and computer science.",
+    "expected_source_documents": [
+      "01_intro_to_ai.txt"
+    ],
+    "evidence": [
+      {
+        "source": "01_intro_to_ai.txt",
+        "quote": "AI, linguistics, and computer science"
+      }
+    ]
+  },
+  {
+    "id": "rag-06",
+    "category": "ai",
+    "question": "What do hospitals use computer vision to detect, and from which scans?",
+    "expected_answer": "Diseases from X-rays and MRI scans.",
+    "expected_source_documents": [
+      "01_intro_to_ai.txt"
+    ],
+    "evidence": [
+      {
+        "source": "01_intro_to_ai.txt",
+        "quote": "detect diseases from X-rays and MRI scans"
+      }
+    ]
+  },
+  {
+    "id": "rag-07",
+    "category": "ai",
+    "question": "What does computer vision help autonomous vehicles recognize?",
+    "expected_answer": "Traffic signs, pedestrians and obstacles.",
+    "expected_source_documents": [
+      "01_intro_to_ai.txt"
+    ],
+    "evidence": [
+      {
+        "source": "01_intro_to_ai.txt",
+        "quote": "traffic signs, pedestrians, and obstacles"
+      }
+    ]
+  },
+  {
+    "id": "rag-08",
+    "category": "ai",
+    "question": "What engineering fields does robotics combine with AI?",
+    "expected_answer": "Mechanical engineering and electronics.",
+    "expected_source_documents": [
+      "01_intro_to_ai.txt"
+    ],
+    "evidence": [
+      {
+        "source": "01_intro_to_ai.txt",
+        "quote": "mechanical engineering and electronics"
+      }
+    ]
+  },
+  {
+    "id": "rag-09",
+    "category": "climate",
+    "question": "What happens when sunlight is reflected back into space?",
+    "expected_answer": "Earth cools.",
+    "expected_source_documents": [
+      "02_climate_change_notes.txt"
+    ],
+    "evidence": [
+      {
+        "source": "02_climate_change_notes.txt",
+        "quote": "Earth cools"
+      }
+    ]
+  },
+  {
+    "id": "rag-10",
+    "category": "climate",
+    "question": "How quickly do the notes say the Himalayan range is rising?",
+    "expected_answer": "About one millimetre per year.",
+    "expected_source_documents": [
+      "02_climate_change_notes.txt"
+    ],
+    "evidence": [
+      {
+        "source": "02_climate_change_notes.txt",
+        "quote": "1 mm (millimetre) every year"
+      }
+    ]
+  },
+  {
+    "id": "rag-11",
+    "category": "climate",
+    "question": "Which two land masses are moving toward one another in the Himalayan example?",
+    "expected_answer": "The Indian and Asian land masses.",
+    "expected_source_documents": [
+      "02_climate_change_notes.txt"
+    ],
+    "evidence": [
+      {
+        "source": "02_climate_change_notes.txt",
+        "quote": "Indian land mass is moving towards the Asian"
+      }
+    ]
+  },
+  {
+    "id": "rag-12",
+    "category": "climate",
+    "question": "What are the three orbital variations in the climate notes?",
+    "expected_answer": "Eccentricity, axial tilt and precession.",
+    "expected_source_documents": [
+      "02_climate_change_notes.txt"
+    ],
+    "evidence": [
+      {
+        "source": "02_climate_change_notes.txt",
+        "quote": "Earth’s eccentricity"
+      },
+      {
+        "source": "02_climate_change_notes.txt",
+        "quote": "tilt angle"
+      },
+      {
+        "source": "02_climate_change_notes.txt",
+        "quote": "precession"
+      }
+    ]
+  },
+  {
+    "id": "rag-13",
+    "category": "climate",
+    "question": "Which cycles do the notes associate with glacial and interglacial periods?",
+    "expected_answer": "Milankovitch cycles.",
+    "expected_source_documents": [
+      "02_climate_change_notes.txt"
+    ],
+    "evidence": [
+      {
+        "source": "02_climate_change_notes.txt",
+        "quote": "Milankovitch cycles"
+      }
+    ]
+  },
+  {
+    "id": "rag-14",
+    "category": "climate",
+    "question": "What do sulphur dioxide and water form after volcanic activity?",
+    "expected_answer": "Tiny droplets of sulphuric acid.",
+    "expected_source_documents": [
+      "02_climate_change_notes.txt"
+    ],
+    "evidence": [
+      {
+        "source": "02_climate_change_notes.txt",
+        "quote": "droplets of Sulphuric acid"
+      }
+    ]
+  },
+  {
+    "id": "rag-15",
+    "category": "climate",
+    "question": "How long can volcanic gases and ash affect climate after a short eruption?",
+    "expected_answer": "Several years.",
+    "expected_source_documents": [
+      "02_climate_change_notes.txt"
+    ],
+    "evidence": [
+      {
+        "source": "02_climate_change_notes.txt",
+        "quote": "several years. Ocean currents"
+      }
+    ]
+  },
+  {
+    "id": "rag-16",
+    "category": "climate",
+    "question": "Which ocean process redistributes heat through slow deep movement?",
+    "expected_answer": "Thermohaline circulation.",
+    "expected_source_documents": [
+      "02_climate_change_notes.txt"
+    ],
+    "evidence": [
+      {
+        "source": "02_climate_change_notes.txt",
+        "quote": "thermohaline circulation"
+      }
+    ]
+  },
+  {
+    "id": "rag-17",
+    "category": "cross_document",
+    "question": "Name the learning feedback in the AI notes and the orbital cycles in the climate notes.",
+    "expected_answer": "Rewards or penalties and Milankovitch cycles.",
+    "expected_source_documents": [
+      "01_intro_to_ai.txt",
+      "02_climate_change_notes.txt"
+    ],
+    "evidence": [
+      {
+        "source": "01_intro_to_ai.txt",
+        "quote": "rewards or penalties"
+      },
+      {
+        "source": "02_climate_change_notes.txt",
+        "quote": "Milankovitch cycles"
+      }
+    ]
+  },
+  {
+    "id": "rag-18",
+    "category": "cross_document",
+    "question": "Which hardware is named for deep learning and which ocean process redistributes heat?",
+    "expected_answer": "GPUs and thermohaline circulation.",
+    "expected_source_documents": [
+      "01_intro_to_ai.txt",
+      "02_climate_change_notes.txt"
+    ],
+    "evidence": [
+      {
+        "source": "01_intro_to_ai.txt",
+        "quote": "graphics processing units"
+      },
+      {
+        "source": "02_climate_change_notes.txt",
+        "quote": "thermohaline circulation"
+      }
+    ]
+  },
+  {
+    "id": "rag-19",
+    "category": "cross_document",
+    "question": "What scans are used in the hospital example and what acid appears in the volcano example?",
+    "expected_answer": "X-rays and MRI scans, and sulphuric acid.",
+    "expected_source_documents": [
+      "01_intro_to_ai.txt",
+      "02_climate_change_notes.txt"
+    ],
+    "evidence": [
+      {
+        "source": "01_intro_to_ai.txt",
+        "quote": "X-rays and MRI scans"
+      },
+      {
+        "source": "02_climate_change_notes.txt",
+        "quote": "Sulphuric acid"
+      }
+    ]
+  },
+  {
+    "id": "rag-20",
+    "category": "cross_document",
+    "question": "What disciplines are combined in robotics and how fast is the Himalayan range rising?",
+    "expected_answer": "Mechanical engineering and electronics. About one millimetre per year.",
+    "expected_source_documents": [
+      "01_intro_to_ai.txt",
+      "02_climate_change_notes.txt"
+    ],
+    "evidence": [
+      {
+        "source": "01_intro_to_ai.txt",
+        "quote": "mechanical engineering and electronics"
+      },
+      {
+        "source": "02_climate_change_notes.txt",
+        "quote": "1 mm (millimetre) every year"
+      }
+    ]
+  },
+  {
+    "id": "rag-21",
+    "category": "unanswerable",
+    "question": "What is the exact GPU memory capacity used to train the hospital model?",
+    "expected_answer": "I don't know based on the provided documents.",
+    "expected_source_documents": [],
+    "evidence": []
+  },
+  {
+    "id": "rag-22",
+    "category": "unanswerable",
+    "question": "What was the measured F1 score of the email spam detector?",
+    "expected_answer": "I don't know based on the provided documents.",
+    "expected_source_documents": [],
+    "evidence": []
+  },
+  {
+    "id": "rag-23",
+    "category": "unanswerable",
+    "question": "Which serial number identifies the instrument that measured Himalayan uplift?",
+    "expected_answer": "I don't know based on the provided documents.",
+    "expected_source_documents": [],
+    "evidence": []
+  },
+  {
+    "id": "rag-24",
+    "category": "unanswerable",
+    "question": "What is the DOI of the dataset used to train the self-driving vehicle classifier?",
+    "expected_answer": "I don't know based on the provided documents.",
+    "expected_source_documents": [],
+    "evidence": []
   }
 ]
