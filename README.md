@@ -1,4 +1,8 @@
-# AI RAG Agent: From First Principles to LangChain
+# AI RAG Agent and retrieval evaluation
+
+This repository combines a FastAPI tool-calling agent with standalone retrieval experiments. On [30 Python API questions](evaluation/stdlib_snapshot.json), word TF-IDF and reranked LSA both retrieved the correct API in the top five 28 times. Median lookup took 0.46 ms for TF-IDF and 1.68 ms for reranked LSA. Plain LSA produced the most correct first results (23/30). These timings cover offline retrieval only.
+
+The `/query` endpoint currently returns an empty `sources` list and logs raw questions and answers locally. Use non-sensitive test data.
 
 A learning project built in two stages:
 
